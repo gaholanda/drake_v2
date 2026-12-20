@@ -8,9 +8,8 @@ O objetivo deste plano de melhoria é abordar os problemas conhecidos na aplica�
 
 ### 1. Refatoração do Código JavaScript
 
-- Modularizar o código, unificando funções comuns, para evitar duplicação e facilitar a manutenção.
-- Criar controladores para cada funcionalidade da aplicação, separando a lógica de negócios da interface do usuário.
-- Implementar um padrão de nomenclatura consistente para funções, variáveis e arquivos, garantindo uma melhor legibilidade do código.
+- Identificar as responsabilidades do código JavaScript e separar em arquivos distintos, seguindo a estrutura de pastas sugerida, para melhorar a organização e facilitar a manutenção.
+- Implementar módulos JavaScript para encapsular funcionalidades específicas, evitando a poluição do escopo global e melhorando a legibilidade do código.
 
 ### 2. Separação do Código CSS
 
