@@ -25,7 +25,71 @@ Ler cada um dos arquivos HTML (index.html, admin.html e participante.html) e ref
 
 ### 4. Estrutura de Pastas
 
-- Criar uma nova estrutura de pastas para o projeto que represente a modularização do código, com pastas separadas para arquivos HTML, CSS e JavaScript.
+- Criar uma nova estrutura de pastas para o projeto que represente a modularização do código, com pastas separadas para arquivos HTML, CSS e JavaScript, seguindo a seguintes sugestões:
+
+```text
+drake_v2/
+├── pages/
+│   ├── index.html
+│   ├── admin.html
+│   └── participante.htmls
+├── assets/
+│   ├── css/
+│   │   ├── base.css
+│   │   ├── components.css
+│   │   ├── login.css
+│   │   ├── admin.css
+│   │   └── participante.css
+│   ├── img/
+│   │   ├── logo-256.png
+│   │   ├── escudos/
+│   │   └── ...
+│   └── icons/
+│       ├── icon-192.png
+│       └── icon-512.png
+├── js/
+│   ├── config/
+│   │   └── firebase.js
+│   ├── core/
+│   │   ├── constants.js
+│   │   ├── date.js
+│   │   ├── html.js
+│   │   ├── scoring.js
+│   │   └── ranking.js
+│   ├── services/
+│   │   ├── auth.js
+│   │   ├── users.js
+│   │   ├── games.js
+│   │   ├── bets.js
+│   │   ├── bonus.js
+│   │   ├── profiles.js
+│   │   └── ranking.js
+│   ├── features/
+│   │   ├── password-toggle.js
+│   │   ├── session-inactivity.js
+│   │   └── loading.js
+│   └── pages/
+│       ├── login/
+│       │   ├── *
+│       │   └── controlers/
+│       │       └── *
+│       ├── admin/
+│       │   ├── *
+│       │   └── controlers/
+│       │       └── *
+│       └── participante/
+│           ├── *
+│           └── controlers/
+│               └── *
+├── tests/
+│   ├── unit/
+│   └── integration/
+├── manifest.json
+├── service-worker.js
+├── offline.html
+├── package.json
+└── README.md
+```
 
 ### 5. Alocação de Imagens
 
