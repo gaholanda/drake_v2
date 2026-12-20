@@ -6,12 +6,13 @@ O objetivo deste plano de melhoria é abordar os problemas conhecidos na aplica�
 
 ## Etapas de Melhoria
 
+Ler cada um dos arquivos HTML (index.html, admin.html e participante.html) e refatorar o código de acordo com as seguintes diretrizes:
+
 ### 1. Refatoração do Código JavaScript
 
-Ler cada um dos arquivos HTML (index.html, admin.html e participante.html) e refatorar o código Javascript de acordo com as seguintes diretrizes:
-
-- Modularizar o código, unificando funções comuns em módulos separados para evitar duplicação e facilitar a manutenção.
-- Criar controladores para cada página, encapsulando a lógica específica de cada uma delas.
+- Modularizar o código, unificando funções comuns, para evitar duplicação e facilitar a manutenção.
+- Criar controladores para cada funcionalidade da aplicação, separando a lógica de negócios da interface do usuário.
+- Não crie arquivos com mais de 600 linhas de código, para manter a legibilidade e facilitar a manutenção.
 
 ### 2. Separação do Código CSS
 
@@ -19,9 +20,7 @@ Ler cada um dos arquivos HTML (index.html, admin.html e participante.html) e ref
 
 ### 3. Criação de templates HTML
 
-Ler cada um dos arquivos HTML (index.html, admin.html e participante.html) e refatorar o código HTML de acordo com as seguintes diretrizes:
-
-- Criar templates HTML para blocos de código que se repetem em várias páginas, como cabeçalhos, rodapés e menus de navegação, para evitar duplicação e facilitar a manutenção.
+- Identificar blocos de código HTML que se repetem em várias páginas e criar templates, em arquivos separados, para esses blocos, permitindo a reutilização do código e facilitando futuras alterações.s
 
 ### 4. Estrutura de Pastas
 
@@ -36,7 +35,21 @@ drake_v2/
 │   ├── img/ <!-- pasta para imagens -->
 │   └── icons/ <!-- pasta para ícones -->
 ├── js/ <!-- pasta para arquivos JavaScript -->
+│   ├── config/ <!-- pasta para arquivos de configuração -->
+│   ├── core/ <!-- pasta para arquivos principais do sistema -->
+│   ├── services/ <!-- pasta para arquivos de serviços -->
+│   ├── features/ <!-- pasta para arquivos de funcionalidades específicas -->
+│   ├── pages/ <!-- pasta para arquivos JS específicos de cada página -->
+│   │   └── {page}/ <!-- pasta para arquivos JS de uma página -->
+│   │      ├── {page}.js <!-- arquivo JS principal da página -->
+│   │      └── controllers/ <!-- pasta para controladores da página -->
+│   │         └── {controller}.js <!-- arquivo JS do controlador -->
 ├── tests/ <!-- pasta para testes automatizados -->
+├── manifest.json
+├── service-worker.js
+├── offline.html
+├── package.json
+└── README.md
 ```
 
 ### 5. Alocação de Imagens
