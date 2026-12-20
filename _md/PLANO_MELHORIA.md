@@ -6,7 +6,7 @@ O objetivo deste plano de melhoria é abordar os problemas conhecidos na aplica�
 
 ## Estratégias de Melhoria
 
-- Modularizar todo o código Javascript, separando as funções em novos arquivos de acordo com suas responsabilidades, sobretudo para o arquivo `admin.html`, que possui uma lógica complexa.
+- Modularizar todo o código Javascript, separando as responsabilidades, criando controladores em novos arquivos, sempre que necessário, para reduzir a complexidade do código e facilitar a manutenção.
 - Separar o código CSS dos arquivos HTML, criando arquivos CSS dedicados para cada página, a fim de melhorar a organização e facilitar a manutenção.
 - Criar uma nova estrutura de pastas para o projeto que represente a modularização do código, com pastas separadas para arquivos HTML, CSS e JavaScript.
 - Implementar um `service worker` para gerenciar o cache dos arquivos estáticos, melhorando a performance da aplicação.
