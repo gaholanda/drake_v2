@@ -4,13 +4,39 @@
 
 O objetivo deste plano de melhoria é abordar os problemas conhecidos na aplicação Bolão Boteco do Francis, visando melhorar a manutenção, escalabilidade, performance e experiência do usuário.
 
-## Estratégias de Melhoria
+## Etapas de Melhoria
 
-- Modularizar todo o código Javascript, separando as responsabilidades, criando controladores em novos arquivos, sempre que necessário, para reduzir a complexidade do código e facilitar a manutenção.
+### 1. Refatoração do Código JavaScript
+
+Ler cada um dos arquivos HTML (index.html, admin.html e participante.html) e refatorar o código Javascript de acordo com as seguintes diretrizes:
+
+- Modularizar o código, unificando funções comuns em módulos separados para evitar duplicação e facilitar a manutenção.
+- Criar controladores para cada página, encapsulando a lógica específica de cada uma delas.
+
+### 2. Separação do Código CSS
+
 - Separar o código CSS dos arquivos HTML, criando arquivos CSS dedicados para cada página, a fim de melhorar a organização e facilitar a manutenção.
-- Criar uma nova estrutura de pastas para o projeto que represente a modularização do código, com pastas separadas para arquivos HTML, CSS e JavaScript.
-- Implementar um `service worker` para gerenciar o cache dos arquivos estáticos, melhorando a performance da aplicação.
-- Todas as imagens devem estar em uma pasta chamada `assets`, com subpastas para cada tipo de imagem (ex: `assets/img`, `assets/icons`, etc.), garantindo uma melhor organização dos recursos visuais.
-- Adicionar indicadores de 'carregando...' para operações que envolvem comunicação com o Firebase, para melhorar a experiência do usuário durante o carregamento de dados.
-- Criar testes unitários para as funções JavaScript, garantindo que o código funcione corretamente e facilitando a identificação de problemas futuros.
 
+### 3. Estrutura de Pastas
+
+- Criar uma nova estrutura de pastas para o projeto que represente a modularização do código, com pastas separadas para arquivos HTML, CSS e JavaScript.
+
+### 4. Alocação de Imagens
+
+- Todas as imagens devem estar em uma pasta chamada `assets`, com subpastas para cada tipo de imagem (ex: `assets/img`, `assets/icons`, etc.), garantindo uma melhor organização dos recursos visuais.
+
+### 5. Implementação de estado de carregamento
+
+- Implementar um estado de carregamento (loading) para melhorar a experiência do usuário durante o carregamento das páginas, especialmente em conexões lentas.
+
+### 6. Implementação de tela offline
+
+- Implementar uma tela offline para informar ao usuário quando a aplicação não estiver conectada à internet, garantindo uma melhor experiência em situações de falta de conectividade.
+
+### 7. Implementação de Service Worker
+
+- Implementar um `service worker` para gerenciar o cache dos arquivos estáticos, melhorando a performance da aplicação.
+
+### 8. Testes Automatizados
+
+- Implementar testes automatizados para validar o funcionamento da aplicação, garantindo que as funcionalidades principais estejam funcionando corretamente após as alterações.
