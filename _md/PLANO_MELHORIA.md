@@ -17,26 +17,32 @@ Ler cada um dos arquivos HTML (index.html, admin.html e participante.html) e ref
 
 - Separar o código CSS dos arquivos HTML, criando arquivos CSS dedicados para cada página, a fim de melhorar a organização e facilitar a manutenção.
 
-### 3. Estrutura de Pastas
+### 3. Criação de templates HTML
+
+Ler cada um dos arquivos HTML (index.html, admin.html e participante.html) e refatorar o código HTML de acordo com as seguintes diretrizes:
+
+- Criar templates HTML para blocos de código que se repetem em várias páginas, como cabeçalhos, rodapés e menus de navegação, para evitar duplicação e facilitar a manutenção.
+
+### 4. Estrutura de Pastas
 
 - Criar uma nova estrutura de pastas para o projeto que represente a modularização do código, com pastas separadas para arquivos HTML, CSS e JavaScript.
 
-### 4. Alocação de Imagens
+### 5. Alocação de Imagens
 
 - Todas as imagens devem estar em uma pasta chamada `assets`, com subpastas para cada tipo de imagem (ex: `assets/img`, `assets/icons`, etc.), garantindo uma melhor organização dos recursos visuais.
 
-### 5. Implementação de estado de carregamento
+### 6. Implementação de estado de carregamento
 
 - Implementar um estado de carregamento (loading) para melhorar a experiência do usuário durante o carregamento das páginas, especialmente em conexões lentas.
 
-### 6. Implementação de tela offline
+### 7. Implementação de tela offline
 
 - Implementar uma tela offline para informar ao usuário quando a aplicação não estiver conectada à internet, garantindo uma melhor experiência em situações de falta de conectividade.
 
-### 7. Implementação de Service Worker
+### 8. Implementação de Service Worker
 
 - Implementar um `service worker` para gerenciar o cache dos arquivos estáticos, melhorando a performance da aplicação.
 
-### 8. Testes Automatizados
+### 9. Testes Automatizados
 
 - Implementar testes automatizados para validar o funcionamento da aplicação, garantindo que as funcionalidades principais estejam funcionando corretamente após as alterações.
