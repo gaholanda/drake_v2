@@ -62,34 +62,62 @@ Este documento lista os problemas identificados nos arquivos [index.html](file:/
 - **Onde:** [participante.html](file:///c:/Users/glaub/workspace/drake_v2/participante.html) (`calcularRanking`) e [admin.html](file:///c:/Users/glaub/workspace/drake_v2/admin.html) (`exportarBtn` click).
 - **Descrição:** A lógica de agregação de pontos, bônus, critérios de desempate e atribuição de posições compartilhadas é implementada de forma independente nos dois arquivos, criando risco de divergência entre o ranking exibido aos participantes e a aba `Ranking` do backup Excel.
 
+### 13. Duplicação integral do Design System e estilos base entre arquivos
+- **Onde:** [index.html](file:///c:/Users/glaub/workspace/drake_v2/index.html), [admin.html](file:///c:/Users/glaub/workspace/drake_v2/admin.html) e [participante.html](file:///c:/Users/glaub/workspace/drake_v2/participante.html).
+- **Descrição:** Todo o bloco `:root` (22 variáveis CSS), reset global, estilos de `header`, `.main-nav`, `.tabs`, `#globalMessage`, `.table-scroll`, `.senha-wrap` e media queries de `@media (max-width: 640px)` estão replicados em múltiplas páginas sem folha de estilo compartilhada, exigindo manutenção manual sincronizada para qualquer ajuste visual.
+
+### 14. Uso de `!important` e implementação divergente de `.escudo` entre páginas
+- **Onde:** [participante.html](file:///c:/Users/glaub/workspace/drake_v2/participante.html) (`.escudo.com-imagem`, `.ranking-card-header h2`) e [admin.html](file:///c:/Users/glaub/workspace/drake_v2/admin.html) (`.escudo`, `.escudo img`).
+- **Descrição:** Em `participante.html`, `.escudo.com-imagem` (linha 394) e `.ranking-card-header h2` (linha 762) utilizam `!important` para sobrescrever regras anteriores. Além disso, `.escudo` tem comportamento divergente entre os arquivos: em `admin.html` (`26x26`), `.escudo img` aplica `background: var(--card)` para cobrir as iniciais, enquanto em `participante.html` (`22x22`) a ocultação depende da classe `.com-imagem` aplicada via JavaScript.
+
+### 15. Quebra de grid em `form.inline-form .field.largo` no mobile
+- **Onde:** [admin.html](file:///c:/Users/glaub/workspace/drake_v2/admin.html) (`.field.largo` na linha 330 e `@media (max-width: 640px)` na linha 545).
+- **Descrição:** No breakpoint mobile (`max-width: 640px`), `form.inline-form` altera o layout para `grid-template-columns: 1fr`, mas `form.inline-form .field.largo` (usado no formulário da aba `Bônus`) mantém `grid-column: span 2`, gerando uma segunda coluna implícita no grid em telas estreitas.
+
+### 16. Ocultação das colunas de desempate do ranking no mobile
+- **Onde:** [participante.html](file:///c:/Users/glaub/workspace/drake_v2/participante.html) (`@media (max-width: 640px)`, linhas 1074–1077).
+- **Descrição:** A regra `display: none` nas colunas 4 e 5 de `table.ranking-table` esconde `Acertos exatos` e `Acertos de resultado` em telas de até `640px`, omitindo na visualização mobile os critérios que explicam o desempate entre participantes com a mesma pontuação.
+
 ---
 
 ## Complexidade Baixa
 
-### 13. Seletor `.modal-titulo` errado em `abrirModalPalpites()`
+### 17. Seletor `.modal-titulo` errado em `abrirModalPalpites()`
 - **Onde:** [participante.html](file:///c:/Users/glaub/workspace/drake_v2/participante.html) (`abrirModalPalpites`, linha 2367).
 - **Descrição:** A função executa `document.querySelector(".modal-titulo").textContent = ...`, o que seleciona o primeiro elemento `.modal-titulo` do documento — pertencente a `#perfilModalOverlay` ("Meu perfil") — em vez do título dentro de `#palpitesModalOverlay`. Como resultado, o título do modal de palpites nunca é atualizado com a rodada e o título do modal de perfil é sobrescrito.
 
-### 14. Re-renderização periódica descarta digitação não salva no `setInterval` de 30s
+### 18. Re-renderização periódica descarta digitação não salva no `setInterval` de 30s
 - **Onde:** [participante.html](file:///c:/Users/glaub/workspace/drake_v2/participante.html) (`setInterval` de 30s, linhas 2996–3014).
 - **Descrição:** Quando algum jogo expira na janela de 30 segundos (`algumExpirou = true`), `renderDiaAtual()` é invocado e reconstrói todo o `#listaJogosDia` (`innerHTML = ""`). Se o participante estiver digitando o placar de outro jogo do mesmo dia dentro da janela de debounce de `800ms` antes do salvamento automático, o campo é destruído e o valor digitado é perdido.
 
-### 15. Falta de bloqueio contra duplo envio no formulário de cadastro de jogo
+### 19. Falta de bloqueio contra duplo envio no formulário de cadastro de jogo
 - **Onde:** [admin.html](file:///c:/Users/glaub/workspace/drake_v2/admin.html) (`formJogo` submit).
 - **Descrição:** Diferente de `formParticipante` e `formBonus`, o listener `submit` de `formJogo` não desabilita o botão de envio enquanto `addDoc(collection(db, "jogos"), ...)` está em execução, permitindo que cliques repetidos cadastrem o mesmo jogo várias vezes.
 
-### 16. Lista fixa de times do coração dessincronizada dos times cadastrados nos jogos
+### 20. Lista fixa de times do coração dessincronizada dos times cadastrados nos jogos
 - **Onde:** [participante.html](file:///c:/Users/glaub/workspace/drake_v2/participante.html) (`TIMES_DO_CORACAO` vs `nomesDosTimes`).
 - **Descrição:** `TIMES_DO_CORACAO` é uma lista estática hardcoded no script, enquanto as perguntas bônus do tipo `"time"` usam `nomesDosTimes()` (derivado dinamicamente dos jogos cadastrados). Times adicionados aos jogos que não constem em `TIMES_DO_CORACAO` não ficam disponíveis para escolha no perfil.
 
-### 17. Metadados de nome e comentários desatualizados
+### 21. Metadados de nome e comentários desatualizados
 - **Onde:** [manifest.json](file:///c:/Users/glaub/workspace/drake_v2/manifest.json) e [index.html](file:///c:/Users/glaub/workspace/drake_v2/index.html) (linha 69).
 - **Descrição:** `manifest.json` ainda usa `"name": "Bolão Boteco do Francis 27"`, enquanto as páginas HTML exibem `"Boteco do Francis"`. Em `index.html`, o comentário CSS `/* evita o "27" sozinho na segunda linha */` faz referência a esse título antigo.
 
-### 18. Arquivo residual sem utilização e `README.md` mínimo
+### 22. Arquivo residual sem utilização e `README.md` mínimo
 - **Onde:** [escudos/teste.png](file:///c:/Users/glaub/workspace/drake_v2/escudos/teste.png) e [README.md](file:///c:/Users/glaub/workspace/drake_v2/README.md).
 - **Descrição:** `escudos/teste.png` possui 2 bytes e não corresponde a nenhum time válido; `README.md` contém apenas `# drake`, sem documentação do projeto.
 
-### 19. Dependência exclusiva de CDNs externas sem fallback local
+### 23. Dependência exclusiva de CDNs externas sem fallback local
 - **Onde:** [index.html](file:///c:/Users/glaub/workspace/drake_v2/index.html), [admin.html](file:///c:/Users/glaub/workspace/drake_v2/admin.html) e [participante.html](file:///c:/Users/glaub/workspace/drake_v2/participante.html).
 - **Descrição:** Firebase SDK (`10.12.2`), SheetJS (`xlsx@0.18.5`) e Google Fonts são carregados exclusivamente de CDNs externas (`gstatic.com`, `cdnjs.cloudflare.com`, `fonts.googleapis.com`). Apesar de possuir `manifest.json` de PWA, a aplicação não possui Service Worker nem assets locais para operação offline ou resiliência a indisponibilidade de CDN.
+
+### 24. Estilos inline misturados ao HTML estrutural
+- **Onde:** [admin.html](file:///c:/Users/glaub/workspace/drake_v2/admin.html) (aba `Jogos` e aba `Palpites`).
+- **Descrição:** Contêineres e botões (como o bloco de importação de planilha, `#importJogosBtn`, `#excluirSelecionadosJogosBtn`, `#excluirTodosJogosBtn` e `#atualizarPalpitesBtn`) possuem propriedades visuais extensas definidas diretamente em atributos `style="..."` no HTML em vez de classes CSS dedicadas.
+
+### 25. Regras CSS mortas (não utilizadas) em `participante.html`
+- **Onde:** [participante.html](file:///c:/Users/glaub/workspace/drake_v2/participante.html) (`.tipo-acerto.exato`, `.tipo-acerto.resultado`, `.tipo-acerto.errou`, linhas 563–565).
+- **Descrição:** Essas três classes permanecem definidas no `<style>`, mas nunca são aplicadas no DOM porque `badgeCategoria()` define `color` e `background` inline a partir de `CATEGORIAS`.
+
+### 26. Bloco `<style>` secundário posicionado ao final do `<body>`
+- **Onde:** [index.html](file:///c:/Users/glaub/workspace/drake_v2/index.html) (linhas 434–444) e [admin.html](file:///c:/Users/glaub/workspace/drake_v2/admin.html) (linhas 2752–2765).
+- **Descrição:** As regras de `.senha-wrap` e `button.olho-senha` são declaradas em um segundo bloco `<style>` no final do `<body>` em vez de estarem agrupadas com os demais estilos no `<head>`.
