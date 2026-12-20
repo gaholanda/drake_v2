@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Boteco do Francis</title>
+<link rel="icon" type="image/png" href="../assets/img/logo-256.png">
+<link rel="manifest" href="../manifest.json">
+<link rel="apple-touch-icon" href="../assets/icons/icon-192.png">
+<meta name="theme-color" content="#374df5">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Boteco do Francis">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/common.css">
+<link rel="stylesheet" href="../assets/css/tokens.css">
+<link rel="stylesheet" href="../assets/css/base.css">
+<link rel="stylesheet" href="../assets/css/index.css">
+
+</head>
+<body>
+
+  <div class="card" id="loginCard">
+    <img class="logo" src="../assets/img/logo-256.png" alt="Boteco do Francis">
+    <h1>Boteco do Francis</h1>
+    <p class="subtitle">Faça login para acessar o bolão</p>
+
+    <form id="loginForm">
+      <div class="field">
+        <label for="loginEmail">Email</label>
+        <input type="email" id="loginEmail" required autocomplete="username">
+      </div>
+      <div class="field">
+        <label for="loginSenha">Senha</label>
+        <input type="password" id="loginSenha" required autocomplete="current-password">
+      </div>
+      <button type="submit" class="primary-btn" id="loginBtn">Entrar</button>
+    </form>
+
+    <button type="button" class="link-btn" id="esqueciSenhaBtn">Esqueci minha senha</button>
+
+    <div id="message"></div>
+  </div>
+
+  <div class="card" id="trocaSenhaCard" style="display:none;">
+    <img class="logo" src="../assets/img/logo-256.png" alt="Boteco do Francis">
+    <h1>Boteco do Francis</h1>
+    <p class="subtitle">Este é seu primeiro acesso. Defina uma nova senha para continuar.</p>
+
+    <form id="trocaSenhaForm">
+      <div class="field">
+        <label for="novaSenha">Nova senha</label>
+        <input type="password" id="novaSenha" required minlength="6" autocomplete="new-password">
+      </div>
+      <div class="field">
+        <label for="confirmarSenha">Confirmar nova senha</label>
+        <input type="password" id="confirmarSenha" required minlength="6" autocomplete="new-password">
+      </div>
+      <button type="submit" class="primary-btn" id="trocaSenhaBtn">Salvar nova senha e continuar</button>
+    </form>
+
+    <div id="trocaSenhaMessage"></div>
+  </div>
+
+  <script type="module" src="../js/pages/index/index.js"></script>
+
+  <!-- Botão de olho: mostra/oculta a senha digitada em todos os campos de senha -->
+  
+  <script src="../js/core/password-toggle.js"></script>
+</body>
+</html>

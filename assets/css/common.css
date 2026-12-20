@@ -1,0 +1,12 @@
+.senha-wrap { position: relative; display: block; }
+    .senha-wrap input { width: 100%; padding-right: 42px; box-sizing: border-box; }
+    .senha-wrap button.olho-senha {
+      position: absolute; top: 50%; right: 6px; transform: translateY(-50%);
+      width: 32px; height: 32px; padding: 0; margin: 0;
+      display: inline-flex; align-items: center; justify-content: center;
+      border: none; border-radius: 6px; background: transparent;
+      color: var(--text-muted, #6b7385); cursor: pointer;
+    }
+    .senha-wrap button.olho-senha:hover { color: var(--primary, #374df5); background: rgba(55, 77, 245, 0.08); }
+    .senha-wrap button.olho-senha:focus-visible { outline: 2px solid var(--primary, #374df5); outline-offset: 1px; }
+    .senha-wrap button.olho-senha svg { width: 20px; height: 20px; }

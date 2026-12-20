@@ -1,0 +1,8 @@
+{
+  "name": "bolao-boteco-do-francis",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test"
+  }
+}

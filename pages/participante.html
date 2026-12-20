@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Boteco do Francis</title>
+<link rel="icon" type="image/png" href="../assets/img/logo-256.png">
+<link rel="manifest" href="../manifest.json">
+<link rel="apple-touch-icon" href="../assets/icons/icon-192.png">
+<meta name="theme-color" content="#374df5">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Boteco do Francis">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/common.css">
+<link rel="stylesheet" href="../assets/css/tokens.css">
+<link rel="stylesheet" href="../assets/css/base.css">
+<link rel="stylesheet" href="../assets/css/participante.css">
+
+</head>
+<body>
+
+  <div data-template="header" data-user-area="participante" data-nav-hidden="true"></div>
+
+  <main>
+    <div id="globalMessage"></div>
+
+    <div class="tabs">
+      <button class="tab-btn active" data-tab="palpites">Palpites <span class="tab-badge" id="badgePalpites" hidden></span></button>
+      <button class="tab-btn" data-tab="ranking">Ranking</button>
+      <button class="tab-btn" data-tab="bonus">Bônus <span class="tab-badge" id="badgeBonus" hidden></span></button>
+      <button class="tab-btn" data-tab="regras">Regras</button>
+    </div>
+
+    <!-- PALPITES -->
+    <div class="tab-panel active" id="panel-palpites">
+      <div class="aviso-pendentes" id="avisoPendentes" hidden>
+        <div class="aviso-texto" id="avisoPendentesTexto"></div>
+        <div class="aviso-acoes">
+          <button type="button" class="aviso-btn" id="irProximoPendenteBtn">Ver jogo</button>
+          <button type="button" class="aviso-btn secundario" id="irBonusBtn" hidden>Responder bônus</button>
+        </div>
+      </div>
+
+      <div class="rodada-nav">
+        <button type="button" class="rodada-arrow" id="prevDiaBtn">&lt;</button>
+        <div class="seletor-data-wrapper" id="seletorDataWrapper">
+          <button type="button" class="seletor-data-btn" id="seletorDataBtn"></button>
+          <div class="calendario-popover" id="calendarioPopover" style="display:none;">
+            <div class="calendario-header">
+              <button type="button" class="rodada-arrow" id="prevMesBtn">&lt;</button>
+              <span id="calendarioMesLabel"></span>
+              <button type="button" class="rodada-arrow" id="nextMesBtn">&gt;</button>
+            </div>
+            <div class="calendario-dias-semana">
+              <span>Dom</span><span>Seg</span><span>Ter</span><span>Qua</span><span>Qui</span><span>Sex</span><span>Sáb</span>
+            </div>
+            <div class="calendario-grid" id="calendarioGrid"></div>
+          </div>
+        </div>
+        <button type="button" class="rodada-arrow" id="nextDiaBtn">&gt;</button>
+      </div>
+
+      <div id="listaJogosDia"></div>
+      <div class="empty-msg" id="diaEmptyMsg" style="display:none;">Nenhum jogo cadastrado ainda.</div>
+    </div>
+
+    <!-- RANKING -->
+    <div class="tab-panel" id="panel-ranking">
+      <div class="stats-row">
+        <div class="stat-card">
+          <div class="stat-label">Participantes</div>
+          <div class="stat-value" id="statParticipantes">-</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Jogos finalizados</div>
+          <div class="stat-value" id="statJogosFinalizados">-</div>
+        </div>
+        <div class="stat-card lider">
+          <div class="stat-label">Líder atual</div>
+          <div class="stat-value" id="statLiderNome">-</div>
+          <div class="stat-sub" id="statLiderPontos"></div>
+        </div>
+      </div>
+
+      <div class="ranking-card">
+        <div class="ranking-card-header">
+          <h2 id="rankingTitulo">Classificação geral</h2>
+          <div class="ranking-controles">
+            <select id="rankingFiltro" aria-label="Escolher classificação">
+              <option value="geral">Geral</option>
+            </select>
+            <button type="button" class="whatsapp-btn" id="whatsappBtn">Compartilhar no WhatsApp</button>
+          </div>
+        </div>
+        <p class="ranking-dica">Toque no nome de um participante para ver o histórico de palpites.</p>
+        <div class="table-scroll">
+          <table class="ranking-table">
+            <thead>
+              <tr>
+                <th>Pos.</th>
+                <th>Participante</th>
+                <th>Pontos</th>
+                <th>Acertos exatos</th>
+                <th>Acertos de resultado</th>
+              </tr>
+            </thead>
+            <tbody id="listaRanking"></tbody>
+          </table>
+        </div>
+        <div class="empty-msg" id="rankingEmptyMsg" style="display:none;">Nenhum participante cadastrado ainda.</div>
+      </div>
+    </div>
+
+    <!-- BÔNUS -->
+    <div class="tab-panel" id="panel-bonus">
+      <p class="texto-intro">
+        Perguntas extras sobre o campeonato, respondidas antes do prazo de cada uma.
+        Acertou, ganha os pontos indicados no total do ranking geral.
+        As respostas dos outros participantes aparecem depois que o prazo termina.
+      </p>
+      <div id="listaBonus"></div>
+      <div class="empty-msg" id="bonusEmptyMsg" style="display:none;">Nenhuma pergunta bônus cadastrada ainda.</div>
+    </div>
+
+    <!-- REGRAS -->
+    <div class="tab-panel" id="panel-regras">
+      <div class="regras-card">
+        <h2>Como funciona</h2>
+
+        <h3>Palpites</h3>
+        <ul>
+          <li>Na aba <strong>Palpites</strong>, digite o placar que você acha que cada jogo vai terminar. O palpite é <strong>salvo automaticamente</strong>.</li>
+          <li>Você pode mudar o palpite quantas vezes quiser até <strong>1 hora antes do início do jogo</strong>. Depois disso, ele fica travado.</li>
+          <li>Jogos marcados como <strong>Palpitar</strong> ainda estão sem o seu palpite. O relógio embaixo mostra quanto tempo falta para fechar.</li>
+          <li>Os palpites dos outros participantes só aparecem depois que o prazo do jogo termina. Toque num jogo encerrado para ver todos.</li>
+        </ul>
+
+        <h3>Pontuação</h3>
+        <p class="texto-intro" style="margin-bottom:10px;">As categorias não se somam: em cada jogo vale só a <strong>maior</strong> pontuação que o palpite alcançar.</p>
+        <table class="regras-tabela">
+          <thead><tr><th>Categoria</th><th>Pontos</th><th>Exemplo</th></tr></thead>
+          <tbody id="regrasPontuacaoBody"></tbody>
+        </table>
+
+        <h3>Classificação</h3>
+        <ul>
+          <li>O <strong>ranking geral</strong> soma os pontos de todos os jogos encerrados e das perguntas bônus.</li>
+          <li>O <strong>ranking da rodada</strong> soma só os jogos daquela rodada (sem bônus).</li>
+          <li><strong>Desempate:</strong> 1º mais placares exatos (Placar Exato ou Especial); 2º mais acertos de resultado (vencedor ou empate, sem ser placar exato). Se ainda assim empatar, os participantes dividem a mesma posição.</li>
+        </ul>
+
+        <h3>Bônus</h3>
+        <div id="regrasBonus"><p class="texto-intro">Nenhuma pergunta bônus cadastrada ainda.</p></div>
+      </div>
+    </div>
+  </main>
+
+  <div class="modal-overlay" id="perfilModalOverlay">
+    <div class="modal-box" style="max-width:440px;">
+      <div class="modal-header">
+        <div class="modal-titulo-bloco">
+          <div class="modal-titulo">Meu perfil</div>
+          <div class="modal-confronto">Como você aparece no ranking</div>
+        </div>
+        <button type="button" class="modal-close" id="perfilCloseBtn">&times;</button>
+      </div>
+      <form class="perfil-form" id="perfilForm">
+        <div class="perfil-foto-linha">
+          <span id="perfilFotoPreview"></span>
+          <div class="perfil-foto-acoes">
+            <button type="button" class="aviso-btn" id="perfilFotoBtn">Escolher foto</button>
+            <button type="button" class="link-btn" id="perfilRemoverFotoBtn" style="margin-top:0;">Remover foto</button>
+            <input type="file" id="perfilFotoInput" accept="image/*" hidden>
+          </div>
+        </div>
+        <div class="perfil-campo">
+          <label for="perfilApelido">Apelido</label>
+          <input type="text" id="perfilApelido" maxlength="20" placeholder="Deixe vazio para usar seu nome">
+          <small id="perfilNomeOriginal"></small>
+        </div>
+        <div class="perfil-campo">
+          <label for="perfilTime">Time do coração</label>
+          <select id="perfilTime"></select>
+        </div>
+        <button type="submit" class="perfil-salvar" id="perfilSalvarBtn">Salvar perfil</button>
+      </form>
+    </div>
+  </div>
+
+  <div class="modal-overlay" id="historicoModalOverlay">
+    <div class="modal-box">
+      <div class="modal-header">
+        <div class="modal-titulo-bloco">
+          <div class="modal-titulo">Histórico de palpites</div>
+          <div class="modal-confronto" id="historicoNome"></div>
+        </div>
+        <div class="modal-resultado" id="historicoTotal"></div>
+        <button type="button" class="modal-close" id="historicoCloseBtn">&times;</button>
+      </div>
+      <div class="table-scroll">
+        <table class="modal-table">
+          <thead>
+            <tr><th>Data</th><th>Jogo</th><th>Palpite</th><th>Pts</th></tr>
+          </thead>
+          <tbody id="historicoTableBody"></tbody>
+        </table>
+      </div>
+      <div id="historicoBonus"></div>
+    </div>
+  </div>
+
+  <div class="modal-overlay" id="palpitesModalOverlay">
+    <div class="modal-box">
+      <div class="modal-header">
+        <div class="modal-titulo-bloco">
+          <div class="modal-titulo">Palpites do jogo</div>
+          <div class="modal-confronto" id="modalConfronto"></div>
+        </div>
+        <div class="modal-resultado" id="modalResultado"></div>
+        <button type="button" class="modal-close" id="modalCloseBtn">&times;</button>
+      </div>
+      <div class="table-scroll">
+        <table class="modal-table">
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>Participante</th>
+              <th>Palpite</th>
+              <th>Pontuação</th>
+              <th>Pts</th>
+            </tr>
+          </thead>
+          <tbody id="modalTableBody"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="../js/pages/participante/participante.js"></script>
+
+</body>
+</html>

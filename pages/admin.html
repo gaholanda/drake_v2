@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Boteco do Francis</title>
+<link rel="icon" type="image/png" href="../assets/img/logo-256.png">
+<link rel="manifest" href="../manifest.json">
+<link rel="apple-touch-icon" href="../assets/icons/icon-192.png">
+<meta name="theme-color" content="#374df5">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Boteco do Francis">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/common.css">
+<link rel="stylesheet" href="../assets/css/tokens.css">
+<link rel="stylesheet" href="../assets/css/base.css">
+<link rel="stylesheet" href="../assets/css/admin.css">
+
+</head>
+<body>
+
+  <div data-template="header" data-user-area="admin"></div>
+
+  <main>
+    <div id="globalMessage"></div>
+
+    <div class="tabs">
+      <button class="tab-btn active" data-tab="participantes">Participantes</button>
+      <button class="tab-btn" data-tab="jogos">Jogos</button>
+      <button class="tab-btn" data-tab="palpites">Palpites</button>
+      <button class="tab-btn" data-tab="bonus">Bônus</button>
+      <button class="tab-btn" data-tab="conta">Minha Conta</button>
+    </div>
+
+    <div class="content-card">
+      <!-- PARTICIPANTES -->
+      <div class="tab-panel active" id="panel-participantes">
+        <form class="inline-form" id="formParticipante">
+          <div class="field">
+            <label for="participanteNome">Nome</label>
+            <input type="text" id="participanteNome" required>
+          </div>
+          <div class="field">
+            <label for="participanteEmail">Email</label>
+            <input type="email" id="participanteEmail" required>
+          </div>
+          <div class="field">
+            <label for="participanteSenha">Senha provisória</label>
+            <input type="text" id="participanteSenha" required minlength="6">
+          </div>
+          <button type="submit">Salvar</button>
+        </form>
+
+        <div class="toolbar-participantes">
+          <span class="contagem-pagos" id="contagemPagos"></span>
+          <span class="contagem-pagos" id="rankingStatus" title="O ranking que os participantes veem é recalculado automaticamente a cada alteração"></span>
+          <button type="button" class="acao-btn" id="recalcularRankingBtn">Atualizar ranking</button>
+          <button type="button" class="acao-btn" id="exportarBtn" title="Baixa uma planilha com participantes, jogos, palpites, bônus e ranking">Baixar backup (Excel)</button>
+        </div>
+
+        <div class="table-scroll">
+          <table>
+            <thead>
+              <tr><th>Nome</th><th>Email</th><th>Status</th><th>Pago</th><th></th></tr>
+            </thead>
+            <tbody id="listaParticipantes"></tbody>
+          </table>
+        </div>
+        <div class="empty-msg" id="participantesEmptyMsg" style="display:none;">Nenhum participante cadastrado ainda.</div>
+      </div>
+
+      <!-- JOGOS -->
+      <div class="tab-panel" id="panel-jogos">
+        <div style="margin-bottom:20px; padding:16px; background:var(--surface); border-radius:10px;">
+          <p style="margin:0 0 10px; font-size:14px; color:var(--text-muted);">
+            Importar jogos via planilha (.xlsx ou .xls): a primeira linha deve ter os cabeçalhos
+            <strong>Casa</strong>, <strong>Visitante</strong>, <strong>Data</strong> (dd/mm/aaaa) e <strong>Hora</strong> (hh:mm).
+            Opcional: <strong>Rodada</strong> (número).
+          </p>
+          <div style="display:flex; gap:12px; align-items:center; flex-wrap:wrap;">
+            <input type="file" id="importJogosInput" accept=".xlsx,.xls">
+            <button type="button" id="importJogosBtn"
+              style="padding:9px 16px; border:none; border-radius:6px; background:var(--primary); color:var(--on-primary); font-size:14px; font-weight:700; cursor:pointer; font-family:inherit; height:38px;">
+              Importar planilha
+            </button>
+          </div>
+        </div>
+
+        <form class="inline-form" id="formJogo">
+          <div class="field">
+            <label for="jogoTimeCasa">Time da casa</label>
+            <input type="text" id="jogoTimeCasa" required>
+          </div>
+          <div class="field">
+            <label for="jogoTimeFora">Time visitante</label>
+            <input type="text" id="jogoTimeFora" required>
+          </div>
+          <div class="field">
+            <label for="jogoDataHora">Data e hora</label>
+            <input type="datetime-local" id="jogoDataHora" required>
+          </div>
+          <div class="field">
+            <label for="jogoRodada">Rodada (opcional)</label>
+            <input type="number" id="jogoRodada" min="1" max="99" step="1">
+          </div>
+          <button type="submit">Adicionar jogo</button>
+        </form>
+
+        <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; margin-bottom:10px; flex-wrap:wrap;">
+          <label style="display:flex; align-items:center; gap:8px; font-size:14px; color:var(--text-muted); cursor:pointer;">
+            <input type="checkbox" id="selecionarTodosJogos">
+            Selecionar todos os jogos visíveis
+          </label>
+          <div style="display:flex; gap:10px; flex-wrap:wrap;">
+            <button type="button" id="excluirSelecionadosJogosBtn"
+              style="padding:9px 16px; border:none; border-radius:6px; background:var(--card); color:var(--danger); border:1px solid var(--danger); font-size:14px; font-weight:700; cursor:pointer; font-family:inherit;">
+              Excluir selecionados
+            </button>
+            <button type="button" id="excluirTodosJogosBtn"
+              style="padding:9px 16px; border:none; border-radius:6px; background:var(--danger); color:#fff; font-size:14px; font-weight:700; cursor:pointer; font-family:inherit;">
+              Excluir todos os jogos
+            </button>
+          </div>
+        </div>
+
+        <details class="jogos-secao" id="secaoEscudos">
+          <summary>Escudos dos times <span class="contagem" id="contagemEscudos"></span></summary>
+          <div class="jogos-secao-conteudo">
+            <p style="margin:0 0 12px; font-size:14px; color:var(--text-muted);">
+              Envie a imagem de cada escudo para a pasta <strong>escudos</strong> do repositório no GitHub,
+              com o nome de arquivo indicado abaixo (formato PNG, de preferência quadrado e com fundo transparente).
+              Enquanto não houver imagem, aparece um círculo com as iniciais do time.
+            </p>
+            <div class="table-scroll">
+              <table>
+                <thead><tr><th></th><th>Time</th><th>Arquivo esperado</th><th>Situação</th></tr></thead>
+                <tbody id="listaEscudos"></tbody>
+              </table>
+            </div>
+            <div class="empty-msg" id="escudosEmptyMsg" style="display:none;">Cadastre jogos para ver a lista de times.</div>
+          </div>
+        </details>
+
+        <details class="jogos-secao" id="secaoJogosProximos" open>
+          <summary>Próximos jogos <span class="contagem" id="contagemJogosProximos"></span></summary>
+          <div class="jogos-secao-conteudo">
+            <div class="table-scroll">
+              <table>
+                <thead>
+                  <tr>
+                    <th></th>
+                    <th>Rodada</th><th>Casa</th><th>Visitante</th><th>Data/Hora</th><th>Placar</th><th></th>
+                  </tr>
+                </thead>
+                <tbody id="listaJogosProximos"></tbody>
+              </table>
+            </div>
+            <div class="empty-msg" id="jogosProximosEmptyMsg" style="display:none;">Nenhum jogo a acontecer.</div>
+          </div>
+        </details>
+
+        <details class="jogos-secao" id="secaoJogosAguardando" open>
+          <summary>Aguardando resultado <span class="contagem" id="contagemJogosAguardando"></span></summary>
+          <div class="jogos-secao-conteudo">
+            <div class="table-scroll">
+              <table>
+                <thead>
+                  <tr>
+                    <th></th>
+                    <th>Rodada</th><th>Casa</th><th>Visitante</th><th>Data/Hora</th><th>Placar</th><th></th>
+                  </tr>
+                </thead>
+                <tbody id="listaJogosAguardando"></tbody>
+              </table>
+            </div>
+            <div class="empty-msg" id="jogosAguardandoEmptyMsg" style="display:none;">Nenhum jogo aguardando resultado.</div>
+          </div>
+        </details>
+
+        <details class="jogos-secao" id="secaoJogosFinalizados">
+          <summary>Finalizados <span class="contagem" id="contagemJogosFinalizados"></span></summary>
+          <div class="jogos-secao-conteudo">
+            <div class="table-scroll">
+              <table>
+                <thead>
+                  <tr>
+                    <th></th>
+                    <th>Rodada</th><th>Casa</th><th>Visitante</th><th>Data/Hora</th><th>Placar</th><th></th>
+                  </tr>
+                </thead>
+                <tbody id="listaJogosFinalizados"></tbody>
+              </table>
+            </div>
+            <div class="empty-msg" id="jogosFinalizadosEmptyMsg" style="display:none;">Nenhum jogo finalizado ainda.</div>
+          </div>
+        </details>
+      </div>
+
+      <!-- PALPITES -->
+      <div class="tab-panel" id="panel-palpites">
+        <div style="display:flex; justify-content:space-between; align-items:flex-end; gap:14px; margin-bottom:16px; flex-wrap:wrap;">
+          <div style="display:flex; gap:14px; flex-wrap:wrap;">
+            <div class="field">
+              <label for="filtroPalpitesParticipante">Participante</label>
+              <select id="filtroPalpitesParticipante"></select>
+            </div>
+            <div class="field">
+              <label for="filtroPalpitesJogo">Jogo</label>
+              <select id="filtroPalpitesJogo"></select>
+            </div>
+          </div>
+          <button type="button" id="atualizarPalpitesBtn"
+            style="padding:9px 16px; border:none; border-radius:6px; background:var(--primary); color:var(--on-primary); font-size:14px; font-weight:700; cursor:pointer; font-family:inherit; height:38px;">
+            Atualizar lista
+          </button>
+        </div>
+
+        <div class="table-scroll">
+          <table>
+            <thead>
+              <tr><th>Participante</th><th>Jogo</th><th>Data/Hora</th><th>Placar apostado</th><th>Pontos</th><th></th></tr>
+            </thead>
+            <tbody id="listaPalpites"></tbody>
+          </table>
+        </div>
+        <div class="empty-msg" id="palpitesEmptyMsg" style="display:none;">Nenhum palpite encontrado.</div>
+      </div>
+
+      <!-- BÔNUS -->
+      <div class="tab-panel" id="panel-bonus">
+        <p class="texto-ajuda">
+          Perguntas extras (ex.: campeão, artilheiro, rebaixado). O participante responde até o prazo.
+          Depois do prazo, as respostas ficam visíveis para todos. Quando souber o resultado, clique em
+          <strong>Corrigir</strong>, marque quem acertou e salve: os pontos entram no ranking geral.
+        </p>
+        <form class="inline-form" id="formBonus">
+          <div class="field largo">
+            <label for="bonusTexto">Pergunta</label>
+            <input type="text" id="bonusTexto" required maxlength="120" placeholder="Ex.: Quem será o campeão?">
+          </div>
+          <div class="field">
+            <label for="bonusTipo">Tipo de resposta</label>
+            <select id="bonusTipo">
+              <option value="time">Escolher um time</option>
+              <option value="texto">Texto livre</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="bonusPontosInput">Pontos</label>
+            <input type="number" id="bonusPontosInput" required min="1" max="500" value="50">
+          </div>
+          <div class="field">
+            <label for="bonusPrazo">Prazo para responder</label>
+            <input type="datetime-local" id="bonusPrazo" required>
+          </div>
+          <button type="submit" id="bonusSalvarBtn">Adicionar</button>
+          <button type="button" id="bonusCancelarBtn" style="display:none; background:var(--surface); color:var(--text-strong); border:1px solid var(--border);">Cancelar edição</button>
+        </form>
+
+        <div id="listaBonusAdmin"></div>
+        <div class="empty-msg" id="bonusAdminEmptyMsg" style="display:none;">Nenhuma pergunta bônus cadastrada ainda.</div>
+      </div>
+
+      <!-- MINHA CONTA -->
+      <div class="tab-panel" id="panel-conta">
+        <div id="meusDadosCard">
+          <h3 style="margin-top:0;">Meus dados</h3>
+          <form class="inline-form" id="formMeuNome">
+            <div class="field">
+              <label for="meuNome">Nome</label>
+              <input type="text" id="meuNome" required>
+            </div>
+            <button type="submit">Salvar nome</button>
+          </form>
+        </div>
+
+        <div id="minhaSenhaCard" style="display:none;">
+          <h3 style="margin-top:0;">Minha senha de acesso</h3>
+          <p id="minhaSenhaInfo" style="color:var(--text-muted); font-size:14px;"></p>
+          <form class="inline-form" id="formMinhaSenha">
+            <div class="field">
+              <label for="minhaSenhaNova">Nova senha</label>
+              <input type="password" id="minhaSenhaNova" required minlength="6">
+            </div>
+            <button type="submit">Salvar senha</button>
+          </form>
+        </div>
+
+        <div id="trocarSenhaCard" style="display:none;">
+          <h3 style="margin-top:0;">Trocar senha</h3>
+          <form class="inline-form" id="formTrocarSenha">
+            <div class="field">
+              <label for="senhaAtual">Senha atual</label>
+              <input type="password" id="senhaAtual" required>
+            </div>
+            <div class="field">
+              <label for="senhaNovaTroca">Nova senha</label>
+              <input type="password" id="senhaNovaTroca" required minlength="6">
+            </div>
+            <div class="field">
+              <label for="senhaNovaTrocaConfirmar">Confirmar nova senha</label>
+              <input type="password" id="senhaNovaTrocaConfirmar" required minlength="6">
+            </div>
+            <button type="submit">Trocar senha</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+  <script type="module" src="../js/pages/admin/admin.js"></script>
+
+  <!-- Botão de olho: mostra/oculta a senha digitada em todos os campos de senha -->
+  
+  <script src="../js/core/password-toggle.js"></script>
+</body>
+</html>
