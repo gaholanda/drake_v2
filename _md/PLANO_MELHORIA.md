@@ -20,7 +20,7 @@ Ler cada um dos arquivos HTML (index.html, admin.html e participante.html) e ref
 
 ### 3. Criação de templates HTML
 
-- Identificar blocos de código HTML que se repetem em várias páginas e criar templates, em arquivos separados, para esses blocos, permitindo a reutilização do código e facilitando futuras alterações.s
+- Identificar blocos de código HTML que se repetem em várias páginas e criar templates, em arquivos separados, para esses blocos, permitindo a reutilização do código e facilitando futuras alterações.
 
 ### 4. Estrutura de Pastas
 
