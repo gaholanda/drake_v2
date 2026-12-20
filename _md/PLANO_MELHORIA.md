@@ -12,7 +12,7 @@ Ler cada um dos arquivos HTML (index.html, admin.html e participante.html) e ref
 
 - Modularizar o código, unificando funções comuns, para evitar duplicação e facilitar a manutenção.
 - Criar controladores para cada funcionalidade da aplicação, separando a lógica de negócios da interface do usuário.
-- Não crie arquivos com mais de 600 linhas de código, para manter a legibilidade e facilitar a manutenção.
+- Implementar um padrão de nomenclatura consistente para funções, variáveis e arquivos, garantindo uma melhor legibilidade do código.
 
 ### 2. Separação do Código CSS
 
