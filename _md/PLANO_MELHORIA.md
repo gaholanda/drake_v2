@@ -25,70 +25,18 @@ Ler cada um dos arquivos HTML (index.html, admin.html e participante.html) e ref
 
 ### 4. Estrutura de Pastas
 
-- Criar uma nova estrutura de pastas para o projeto que represente a modularização do código, com pastas separadas para arquivos HTML, CSS e JavaScript, seguindo a seguintes sugestões:
+- Criar uma nova estrutura de pastas para o projeto que represente a modularização do código, com pastas separadas para arquivos HTML, CSS e JavaScript, seguindo a seguinte sugestão de estrutura:
 
 ```text
 drake_v2/
-├── pages/
-│   ├── index.html
-│   ├── admin.html
-│   └── participante.htmls
-├── assets/
-│   ├── css/
-│   │   ├── base.css
-│   │   ├── components.css
-│   │   ├── login.css
-│   │   ├── admin.css
-│   │   └── participante.css
-│   ├── img/
-│   │   ├── logo-256.png
-│   │   ├── escudos/
-│   │   └── ...
-│   └── icons/
-│       ├── icon-192.png
-│       └── icon-512.png
-├── js/
-│   ├── config/
-│   │   └── firebase.js
-│   ├── core/
-│   │   ├── constants.js
-│   │   ├── date.js
-│   │   ├── html.js
-│   │   ├── scoring.js
-│   │   └── ranking.js
-│   ├── services/
-│   │   ├── auth.js
-│   │   ├── users.js
-│   │   ├── games.js
-│   │   ├── bets.js
-│   │   ├── bonus.js
-│   │   ├── profiles.js
-│   │   └── ranking.js
-│   ├── features/
-│   │   ├── password-toggle.js
-│   │   ├── session-inactivity.js
-│   │   └── loading.js
-│   └── pages/
-│       ├── login/
-│       │   ├── *
-│       │   └── controlers/
-│       │       └── *
-│       ├── admin/
-│       │   ├── *
-│       │   └── controlers/
-│       │       └── *
-│       └── participante/
-│           ├── *
-│           └── controlers/
-│               └── *
-├── tests/
-│   ├── unit/
-│   └── integration/
-├── manifest.json
-├── service-worker.js
-├── offline.html
-├── package.json
-└── README.md
+├── pages/ <!-- pasta para arquivos HTML -->
+├── templates/ <!-- pasta para templates HTML -->
+├── assets/ <!-- pasta para arquivos estáticos -->
+│   ├── css/ <!-- pasta para arquivos CSS -->
+│   ├── img/ <!-- pasta para imagens -->
+│   └── icons/ <!-- pasta para ícones -->
+├── js/ <!-- pasta para arquivos JavaScript -->
+├── tests/ <!-- pasta para testes automatizados -->
 ```
 
 ### 5. Alocação de Imagens
