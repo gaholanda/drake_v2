@@ -6,8 +6,6 @@ O objetivo deste plano de melhoria é abordar os problemas conhecidos na aplica�
 
 ## Etapas de Melhoria
 
-Ler cada um dos arquivos HTML (index.html, admin.html e participante.html) e refatorar o código de acordo com as seguintes diretrizes:
-
 ### 1. Refatoração do Código JavaScript
 
 - Modularizar o código, unificando funções comuns, para evitar duplicação e facilitar a manutenção.
