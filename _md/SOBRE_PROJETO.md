@@ -35,4 +35,3 @@ A aplicação Bolão Boteco do Francis é um gerenciador de palpites para jogos 
 - Existe uma repetição de classes e estilos CSS nos arquivos HTML, o que pode levar a inconsistências na aparência da aplicação.
 - Não existe uma configuração de cache para os arquivos estáticos, o que pode impactar a performance da aplicação.
 - Não existe indicadores de 'carregando...' para as operações que envolvem comunicação com o Firebase, o que pode gerar uma experiência ruim para o usuário.
-s
